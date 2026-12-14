@@ -1,0 +1,15 @@
+# Netlify の設定（dist にコピーされ、GitHub リポジトリの直下に置かれる）
+# ビルドは行わず、リポジトリ直下をそのまま公開する。/api/* は Node.js の関数（netlify/functions/api.mjs）が処理する。
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# 関数のソースは静的ファイルとしては見せない
+[[redirects]]
+  from = "/netlify/*"
+  to = "/index.html"
+  status = 404
+  force = true
